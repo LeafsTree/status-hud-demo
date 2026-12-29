@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=600, height=600, initial-scale=1.0, user-scalable=no">
+  <meta name="description" content="Read-only status screen with demo data.">
+  <meta name="mrbd-web-app-capable" content="yes">
+  <title>Status HUD (demo)</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 id="title"></h1>
+    <span id="demo" hidden>DEMO</span>
+  </header>
+
+  <main id="view"></main>
+
+  <footer>
+    <span id="updated"></span>
+    <span id="dots" aria-hidden="true"></span>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
