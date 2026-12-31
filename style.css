@@ -64,8 +64,11 @@ main {
   gap: 7px;
 }
 
-/* One line on a screen. It is a real button so the glasses can select it. */
-button {
+/* One line on a screen. It is a <summary>, not a <button>: with
+   real buttons the Neural Band kept disconnecting. */
+details { flex: none; }
+.fact + details { margin-top: auto; }
+summary {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -81,11 +84,11 @@ button {
   text-align: left;
 }
 
-button:focus { outline: none; }
+summary:focus { outline: none; }
 
 /* .selected always follows focus (see app.js). Browsers hide :focus styles while
    the page itself is not focused, which could leave no highlight at launch. */
-button.selected {
+summary.selected {
   border-color: var(--focus);
   background: #00303c;
 }
@@ -116,9 +119,8 @@ button.selected {
 .fact .value { font-weight: 700; text-align: right; }
 .fact .status { font-size: 28px; }
 
-button.close {
+summary.close {
   height: 72px;
-  margin-top: auto;
   justify-content: center;
   font-size: 28px;
   font-weight: 700;

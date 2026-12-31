@@ -2,7 +2,8 @@
  * Status HUD. Read-only: it shows HUD_DATA (data.js) and never sends anything.
  *
  * How the controls work on the glasses:
- * - The highlight follows the browser's own focus, on real <button>s.
+ * - The highlight follows the browser's own focus, on <summary>s. They are not
+ *   <button>s on purpose: with those, the Neural Band kept disconnecting.
  * - Enter is left to the browser, which clicks the focused button once.
  * - The glasses' Back gesture calls history.back(). So opening details adds
  *   one history entry, and going back always means history.back().
@@ -28,6 +29,13 @@
     if (className) node.className = className;
     if (text !== undefined) node.textContent = text;
     return node;
+  }
+
+  // A line you can select. It needs a <details> around it to work like a button.
+  function addSelectable(node) {
+    const box = el("details");
+    box.append(node);
+    viewEl.append(box);
   }
 
   function clock(time) {
@@ -69,8 +77,7 @@
   function showList() {
     titleEl.textContent = screens[screen].title;
     screens[screen].items.forEach((item, index) => {
-      const row = el("button");
-      row.type = "button";
+      const row = el("summary");
       const words = el("span", "words");
       const name = el("div", "name", item.name);
       let note;
@@ -84,7 +91,7 @@
         highlight(row);
       });
       row.addEventListener("click", () => openDetails(index));
-      viewEl.append(row);
+      addSelectable(row);
     });
   }
 
@@ -105,10 +112,9 @@
       viewEl.append(row);
     }
 
-    const close = el("button", "close", "Close");
-    close.type = "button";
+    const close = el("summary", "close", "Close");
     close.addEventListener("click", goBack);
-    viewEl.append(close);
+    addSelectable(close);
   }
 
   function render() {
@@ -126,7 +132,7 @@
   }
 
   function focusCurrent() {
-    const buttons = viewEl.querySelectorAll("button");
+    const buttons = viewEl.querySelectorAll("summary");
     const target = detailsOpen ? buttons[0] : buttons[selected[screen]];
     if (!target) return;
     highlight(target);
